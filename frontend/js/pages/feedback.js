@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { requireAuth } from '../auth.js';
+import { getCachedUser, requireAuth } from '../auth.js';
 import { initLayout, showAlert } from '../layout.js';
 import {
   applyFieldErrors, clearFormErrors, escapeHtml, formatDateTime,
@@ -10,10 +10,11 @@ let currentPage = 0;
 let feedbackModal;
 
 async function bootstrap() {
+  const cached = getCachedUser();
+  if (cached) initLayout({ activePage: 'feedback', pageTitle: 'Feedback', user: cached });
   const user = await requireAuth();
   if (!user) return;
-
-  initLayout({ activePage: 'feedback', pageTitle: 'Feedback', user });
+  if (!cached) initLayout({ activePage: 'feedback', pageTitle: 'Feedback', user });
   feedbackModal = new bootstrap.Modal(document.getElementById('feedbackModal'));
 
   document.getElementById('submit-feedback-btn').addEventListener('click', openFeedbackModal);

@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { requireAuth } from '../auth.js';
+import { getCachedUser, requireAuth } from '../auth.js';
 import { confirmAction, initLayout, showAlert } from '../layout.js';
 import {
   escapeHtml, formatDateTime, formatDuration, renderPagination,
@@ -10,10 +10,11 @@ let currentPage = 0;
 let detailModal;
 
 async function bootstrap() {
+  const cached = getCachedUser();
+  if (cached) initLayout({ activePage: 'calls', pageTitle: 'Call Logs', user: cached });
   const user = await requireAuth();
   if (!user) return;
-
-  initLayout({ activePage: 'calls', pageTitle: 'Call Logs', user });
+  if (!cached) initLayout({ activePage: 'calls', pageTitle: 'Call Logs', user });
   detailModal = new bootstrap.Modal(document.getElementById('callDetailModal'));
 
   const params = new URLSearchParams(window.location.search);

@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { requireAuth } from '../auth.js';
+import { getCachedUser, requireAuth } from '../auth.js';
 import { initLayout, showAlert } from '../layout.js';
 import { escapeHtml, formatDuration, renderStatusBadge } from '../utils.js';
 
@@ -7,10 +7,11 @@ let volChart = null;
 let agentChart = null;
 
 async function bootstrap() {
+  const cached = getCachedUser();
+  if (cached) initLayout({ activePage: 'reports', pageTitle: 'Reports', user: cached });
   const user = await requireAuth();
   if (!user) return;
-
-  initLayout({ activePage: 'reports', pageTitle: 'Reports', user });
+  if (!cached) initLayout({ activePage: 'reports', pageTitle: 'Reports', user });
 
   const today = new Date();
   const twoWeeksAgo = new Date(today);

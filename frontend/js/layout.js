@@ -67,6 +67,7 @@ export function initLayout({ activePage, pageTitle, user }) {
             <i class="bi bi-list" aria-hidden="true"></i>
           </button>
           <h1 class="topbar-title">${escapeHtml(pageTitle)}</h1>
+          <span class="live-pill d-none d-md-inline-flex"><span class="live-dot" aria-hidden="true"></span>MySQL Live</span>
         </div>
         <div class="topbar-right">
           <form class="topbar-search" id="global-search-form" role="search">
@@ -119,7 +120,6 @@ export function initLayout({ activePage, pageTitle, user }) {
     </div>
   `;
 
-  // Reveal shell smoothly with zero pre-mount flicker
   shell.classList.add('is-ready');
 
   const sidebar = document.getElementById('app-sidebar');

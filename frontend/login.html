@@ -17,7 +17,7 @@
     <section class="login-form-pane">
       <div class="login-card">
         <div class="d-flex align-items-center gap-2 mb-4">
-          <svg width="32" height="32" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 28 28" fill="none" aria-hidden="true">
             <rect width="28" height="28" rx="6" fill="#0F766E"/>
             <path d="M8.5 10.5C8.5 9.67 9.17 9 10 9H12.2C12.66 9 13.06 9.31 13.17 9.76L13.66 11.72C13.75 12.1 13.6 12.5 13.28 12.73L12.1 13.57C12.72 14.84 13.76 15.88 15.03 16.5L15.87 15.32C16.1 15 16.5 14.85 16.88 14.94L18.84 15.43C19.29 15.54 19.6 15.94 19.6 16.4V18.6C19.6 19.43 18.93 20.1 18.1 20.1C12.8 20.1 8.5 15.8 8.5 10.5Z" fill="#FFFFFF"/>
             <circle cx="19" cy="9" r="2.5" fill="#5EEAD4"/>
@@ -57,27 +57,50 @@
 
     <aside class="login-visual-pane" aria-hidden="true">
       <div class="login-visual-card">
-        <svg width="100%" viewBox="0 0 420 150" fill="none" class="mb-3">
-          <rect x="8" y="42" width="104" height="58" rx="8" fill="#1E293B" stroke="#334155"/>
-          <text x="22" y="66" fill="#5EEAD4" font-size="11" font-family="Inter, sans-serif" font-weight="600">FIFO HEAD #1</text>
-          <text x="22" y="84" fill="#E2E8F0" font-size="12" font-family="Inter, sans-serif">Waiting Call</text>
-          <path d="M118 71H148" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="4 3"/>
-          <polygon points="148,66 156,71 148,76" fill="#5EEAD4"/>
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <span class="live-pill"><span class="live-dot"></span>Live Routing Engine</span>
+          <span class="small" style="color: #94A3B8;">MySQL 8.x + Java 21</span>
+        </div>
 
-          <rect x="160" y="42" width="104" height="58" rx="8" fill="#1E293B" stroke="#334155"/>
-          <text x="174" y="66" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif" font-weight="600">QUEUE TAIL</text>
-          <text x="174" y="84" fill="#E2E8F0" font-size="12" font-family="Inter, sans-serif">MySQL Synced</text>
-          <path d="M270 71H300" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="4 3"/>
-          <polygon points="300,66 308,71 300,76" fill="#5EEAD4"/>
+        <svg width="100%" viewBox="0 0 430 140" fill="none" class="mb-3">
+          <rect x="6" y="38" width="108" height="62" rx="8" fill="#1E293B" stroke="#334155"/>
+          <text x="20" y="62" fill="#5EEAD4" font-size="11" font-family="Inter, sans-serif" font-weight="600">FIFO HEAD #1</text>
+          <text x="20" y="82" fill="#E2E8F0" font-size="12" font-family="Inter, sans-serif">Waiting Call</text>
 
-          <rect x="312" y="42" width="100" height="58" rx="8" fill="#0F766E" stroke="#14B8A6"/>
-          <text x="326" y="66" fill="#CCFBF1" font-size="11" font-family="Inter, sans-serif" font-weight="600">AGENT DESK</text>
-          <text x="326" y="84" fill="#FFFFFF" font-size="12" font-family="Inter, sans-serif">Atomic Pickup</text>
+          <path d="M116 69H156" stroke="#5EEAD4" stroke-width="2" class="svg-flow-line"/>
+          <polygon points="154,64 162,69 154,74" fill="#5EEAD4"/>
+
+          <rect x="164" y="38" width="108" height="62" rx="8" fill="#1E293B" stroke="#334155"/>
+          <text x="178" y="62" fill="#94A3B8" font-size="11" font-family="Inter, sans-serif" font-weight="600">QUEUE TAIL</text>
+          <text x="178" y="82" fill="#E2E8F0" font-size="12" font-family="Inter, sans-serif">MySQL Synced</text>
+
+          <path d="M274 69H314" stroke="#5EEAD4" stroke-width="2" class="svg-flow-line"/>
+          <polygon points="312,64 320,69 312,74" fill="#5EEAD4"/>
+
+          <rect x="322" y="38" width="102" height="62" rx="8" fill="#0F766E" stroke="#14B8A6"/>
+          <text x="336" y="62" fill="#CCFBF1" font-size="11" font-family="Inter, sans-serif" font-weight="600">AGENT DESK</text>
+          <text x="336" y="82" fill="#FFFFFF" font-size="12" font-family="Inter, sans-serif">Atomic Pickup</text>
         </svg>
+
         <h3 class="fs-5 fw-semibold text-white mb-2">Deterministic FIFO Call Routing</h3>
-        <p class="small text-secondary-emphasis mb-0" style="color: #CBD5E1;">
-          Every incoming customer call is persisted in MySQL, queued in strict First-In, First-Out order, and atomically dispatched to available support agents.
+        <p class="small mb-0" style="color: #CBD5E1;">
+          Incoming calls are durably stored in MySQL, queued in strict First-In, First-Out order, and atomically dispatched to available agents.
         </p>
+
+        <div class="login-float-badges">
+          <div class="login-float-badge">
+            <div class="small" style="color: #94A3B8;">Queue Order</div>
+            <div class="fw-semibold text-white">Strict FIFO</div>
+          </div>
+          <div class="login-float-badge">
+            <div class="small" style="color: #94A3B8;">Concurrency</div>
+            <div class="fw-semibold text-white">Atomic Lock</div>
+          </div>
+          <div class="login-float-badge">
+            <div class="small" style="color: #94A3B8;">Recovery</div>
+            <div class="fw-semibold text-white">MySQL Sync</div>
+          </div>
+        </div>
       </div>
     </aside>
   </main>

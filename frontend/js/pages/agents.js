@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { requireAuth } from '../auth.js';
+import { getCachedUser, requireAuth } from '../auth.js';
 import { confirmAction, initLayout, showAlert } from '../layout.js';
 import {
   applyFieldErrors, clearFormErrors, escapeHtml, formatDateTime,
@@ -12,11 +12,12 @@ let agentModal;
 let detailModal;
 
 async function bootstrap() {
+  const cached = getCachedUser();
+  if (cached) initLayout({ activePage: 'agents', pageTitle: 'Agents', user: cached });
   const user = await requireAuth();
   if (!user) return;
   isAdmin = user.role === 'ADMIN';
-
-  initLayout({ activePage: 'agents', pageTitle: 'Agents', user });
+  if (!cached) initLayout({ activePage: 'agents', pageTitle: 'Agents', user });
   agentModal = new bootstrap.Modal(document.getElementById('agentFormModal'));
   detailModal = new bootstrap.Modal(document.getElementById('agentDetailModal'));
 

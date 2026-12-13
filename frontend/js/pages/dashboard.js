@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { requireAuth } from '../auth.js';
+import { getCachedUser, requireAuth } from '../auth.js';
 import { initLayout, showAlert } from '../layout.js';
 import { escapeHtml, formatDateTime, formatDuration, renderStatusBadge } from '../utils.js';
 
@@ -7,10 +7,16 @@ let volumeChart = null;
 let satisfactionChart = null;
 
 async function bootstrap() {
+  const cached = getCachedUser();
+  if (cached) {
+    initLayout({ activePage: 'dashboard', pageTitle: 'Dashboard', user: cached });
+  }
   const user = await requireAuth();
   if (!user) return;
+  if (!cached) {
+    initLayout({ activePage: 'dashboard', pageTitle: 'Dashboard', user });
+  }
 
-  initLayout({ activePage: 'dashboard', pageTitle: 'Dashboard', user });
   document.getElementById('refresh-dashboard-btn').addEventListener('click', loadDashboard);
   await loadDashboard();
 }
@@ -47,6 +53,16 @@ function renderKpis(s) {
   document.getElementById('kpi-completed').textContent = s.completedCalls;
   document.getElementById('kpi-duration').textContent = formatDuration(s.averageCallDurationSeconds);
   document.getElementById('kpi-csat').textContent = s.totalFeedbackCount > 0 ? `${s.averageSatisfactionRating.toFixed(1)} / 5` : 'No ratings';
+
+  const total = Math.max(1, s.totalAgents);
+  document.getElementById('cap-available').style.width = `${(s.availableAgents / total) * 100}%`;
+  document.getElementById('cap-busy').style.width = `${(s.busyAgents / total) * 100}%`;
+  document.getElementById('cap-offline').style.width = `${(s.offlineAgents / total) * 100}%`;
+  document.getElementById('cap-legend').innerHTML = `
+    <span class="text-success fw-medium">Available: ${s.availableAgents}</span>
+    <span class="text-warning fw-medium">Busy: ${s.busyAgents}</span>
+    <span class="text-muted fw-medium">Offline: ${s.offlineAgents}</span>
+  `;
 }
 
 function renderFifoPipeline(queue) {
@@ -58,7 +74,11 @@ function renderFifoPipeline(queue) {
   }
 
   container.innerHTML = queue.items.slice(0, 6).map((item, idx) => `
-    ${idx > 0 ? `<span class="fifo-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>` : ''}
+    ${idx > 0 ? `
+      <svg class="fifo-arrow-svg" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true">
+        <path d="M0 8H22" stroke="#0F766E" stroke-width="2" class="svg-flow-line"/>
+        <polygon points="20,4 27,8 20,12" fill="#0F766E"/>
+      </svg>` : ''}
     <div class="fifo-node ${idx === 0 ? 'is-head' : ''}">
       <div class="d-flex justify-content-between align-items-center mb-1">
         <span class="badge ${idx === 0 ? 'text-bg-success' : 'text-bg-light border'} tabular-nums">

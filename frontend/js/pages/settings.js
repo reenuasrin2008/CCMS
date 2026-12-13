@@ -1,13 +1,14 @@
 import { api } from '../api.js';
-import { requireAuth } from '../auth.js';
+import { getCachedUser, requireAuth } from '../auth.js';
 import { initLayout, showAlert } from '../layout.js';
 import { applyFieldErrors, clearFormErrors, escapeHtml, setButtonLoading } from '../utils.js';
 
 async function bootstrap() {
+  const cached = getCachedUser();
+  if (cached) initLayout({ activePage: 'settings', pageTitle: 'Settings', user: cached });
   const user = await requireAuth();
   if (!user) return;
-
-  initLayout({ activePage: 'settings', pageTitle: 'Settings', user });
+  if (!cached) initLayout({ activePage: 'settings', pageTitle: 'Settings', user });
 
   document.getElementById('settings-profile-dl').innerHTML = `
     <dt class="col-sm-4">Full Name</dt><dd class="col-sm-8">${escapeHtml(user.fullName)}</dd>

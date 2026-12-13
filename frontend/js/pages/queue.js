@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { requireAuth } from '../auth.js';
+import { getCachedUser, requireAuth } from '../auth.js';
 import { confirmAction, initLayout, showAlert } from '../layout.js';
 import {
   applyFieldErrors, clearFormErrors, escapeHtml, formatDateTime,
@@ -9,10 +9,11 @@ import {
 let enqueueModal;
 
 async function bootstrap() {
+  const cached = getCachedUser();
+  if (cached) initLayout({ activePage: 'queue', pageTitle: 'Call Queue', user: cached });
   const user = await requireAuth();
   if (!user) return;
-
-  initLayout({ activePage: 'queue', pageTitle: 'Call Queue', user });
+  if (!cached) initLayout({ activePage: 'queue', pageTitle: 'Call Queue', user });
   enqueueModal = new bootstrap.Modal(document.getElementById('enqueueModal'));
 
   document.getElementById('enqueue-call-btn').addEventListener('click', openEnqueueModal);
@@ -60,7 +61,11 @@ function renderQueuePipeline(items) {
     return;
   }
   container.innerHTML = items.map((item, idx) => `
-    ${idx > 0 ? `<span class="fifo-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>` : ''}
+    ${idx > 0 ? `
+      <svg class="fifo-arrow-svg" width="28" height="16" viewBox="0 0 28 16" aria-hidden="true">
+        <path d="M0 8H22" stroke="#0F766E" stroke-width="2" class="svg-flow-line"/>
+        <polygon points="20,4 27,8 20,12" fill="#0F766E"/>
+      </svg>` : ''}
     <div class="fifo-node ${idx === 0 ? 'is-head' : ''}">
       <div class="d-flex justify-content-between align-items-center mb-1">
         <span class="badge ${idx === 0 ? 'text-bg-success' : 'text-bg-light border'} tabular-nums">

@@ -3,7 +3,7 @@
   --color-primary: #111827;
   --color-primary-hover: #1F2937;
   --color-secondary: #4B5563;
-  --color-bg: #F6F7F9;
+  --color-bg: #F4F6F9;
   --color-surface: #FFFFFF;
   --color-surface-subtle: #F9FAFB;
   --color-action: #0F766E;
@@ -27,9 +27,9 @@
   --topbar-height: 58px;
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-lg: 10px;
   --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
-  --shadow-md: 0 6px 16px rgba(17, 24, 39, 0.08);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -51,15 +51,33 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Prevent initial layout flash/flicker before JS shell mounts */
-.app-shell:not(.is-ready) {
+/* Smooth content reveal without hiding the entire viewport (prevents blank flash) */
+.app-shell:not(.is-ready) #main-content-slot {
   opacity: 0;
-  pointer-events: none;
 }
 
-.app-shell.is-ready {
-  opacity: 1;
-  transition: opacity 0.12s ease-out;
+.app-shell.is-ready .app-content {
+  animation: fadeSlideIn 0.2s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0.4; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes livePulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55); }
+  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(15, 118, 110, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
 }
 
 .tabular-nums {
