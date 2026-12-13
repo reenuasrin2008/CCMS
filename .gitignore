@@ -1,0 +1,13 @@
+# Maven & Java
+backend/target/
+*.jar
+*.class
+hs_err_pid*
+
+# OS & Editors
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.swp
+*.log

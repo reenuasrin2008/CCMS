@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agents — Call Center Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div id="main-content-slot">
+      <div class="page-header">
+        <div>
+          <h2 class="fs-5 fw-semibold mb-0">Agent Directory</h2>
+          <p class="page-subtitle">Track agent availability, active calls, and completed call performance</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary d-none" id="add-agent-btn">
+          <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Register Agent
+        </button>
+      </div>
+
+      <section class="cc-card">
+        <div class="cc-card-header flex-wrap">
+          <form class="d-flex flex-wrap gap-2 align-items-center" id="agent-filter-form">
+            <label for="agent-search" class="sr-only">Search agents</label>
+            <input type="search" id="agent-search" class="form-control form-control-sm" style="width: 220px;"
+                   placeholder="Search name, code, email...">
+            <label for="agent-availability-filter" class="sr-only">Filter by availability</label>
+            <select id="agent-availability-filter" class="form-select form-select-sm" style="width: 160px;">
+              <option value="">All Statuses</option>
+              <option value="AVAILABLE">Available</option>
+              <option value="BUSY">Busy</option>
+              <option value="OFFLINE">Offline</option>
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-secondary">Filter</button>
+          </form>
+        </div>
+        <div class="cc-table-wrap" id="agents-table-wrap"></div>
+        <div class="px-3 pb-3" id="agents-pagination"></div>
+      </section>
+
+      <!-- Add / Edit Agent Modal -->
+      <div class="modal fade" id="agentFormModal" tabindex="-1" aria-labelledby="agentModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <form id="agent-form" novalidate>
+              <div class="modal-header">
+                <h3 class="modal-title fs-6 fw-semibold" id="agentModalTitle">Register Agent</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <input type="hidden" id="agent-id" name="id">
+                <div class="mb-3">
+                  <label for="agent-code" class="form-label fw-medium">Agent Code <span class="required-mark">*</span></label>
+                  <input type="text" class="form-control" id="agent-code" name="agentCode" required maxlength="20" placeholder="AGT-105">
+                </div>
+                <div class="mb-3">
+                  <label for="agent-fullName" class="form-label fw-medium">Full Name <span class="required-mark">*</span></label>
+                  <input type="text" class="form-control" id="agent-fullName" name="fullName" required maxlength="120">
+                </div>
+                <div class="mb-3">
+                  <label for="agent-email" class="form-label fw-medium">Email <span class="required-mark">*</span></label>
+                  <input type="email" class="form-control" id="agent-email" name="email" required maxlength="120">
+                </div>
+                <div class="mb-3">
+                  <label for="agent-phoneNumber" class="form-label fw-medium">Phone Number <span class="required-mark">*</span></label>
+                  <input type="tel" class="form-control" id="agent-phoneNumber" name="phoneNumber" required maxlength="20" placeholder="+1-555-0105">
+                </div>
+                <div class="mb-0" id="agent-initial-status-group">
+                  <label for="agent-availability" class="form-label fw-medium">Initial Availability</label>
+                  <select class="form-select" id="agent-availability" name="availability">
+                    <option value="AVAILABLE">AVAILABLE</option>
+                    <option value="OFFLINE" selected>OFFLINE</option>
+                  </select>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-sm btn-primary" id="agent-save-btn">Save Agent</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Detail Modal -->
+      <div class="modal fade" id="agentDetailModal" tabindex="-1" aria-labelledby="agentDetailTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 class="modal-title fs-6 fw-semibold" id="agentDetailTitle">Agent Performance & Assigned Calls</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="agent-detail-body"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/js/pages/agents.js"></script>
+</body>
+</html>

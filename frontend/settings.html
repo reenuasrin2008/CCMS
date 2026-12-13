@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Call Center Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div id="main-content-slot">
+      <div class="page-header">
+        <div>
+          <h2 class="fs-5 fw-semibold mb-0">Account & System Settings</h2>
+          <p class="page-subtitle">Manage your profile security and inspect backend service health</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <section class="cc-card h-100">
+            <div class="cc-card-header"><h3 class="cc-card-title">Signed-In Profile</h3></div>
+            <div class="cc-card-body">
+              <dl class="row small mb-0" id="settings-profile-dl"></dl>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-lg-6">
+          <section class="cc-card h-100">
+            <div class="cc-card-header"><h3 class="cc-card-title">Change Password</h3></div>
+            <div class="cc-card-body">
+              <form id="password-form" novalidate>
+                <div class="mb-3">
+                  <label for="currentPassword" class="form-label fw-medium">Current Password <span class="required-mark">*</span></label>
+                  <input type="password" class="form-control" id="currentPassword" name="currentPassword" required>
+                </div>
+                <div class="mb-3">
+                  <label for="newPassword" class="form-label fw-medium">New Password <span class="required-mark">*</span></label>
+                  <input type="password" class="form-control" id="newPassword" name="newPassword" required minlength="8"
+                         aria-describedby="newPasswordHint">
+                  <div id="newPasswordHint" class="form-hint">Must be at least 8 characters.</div>
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary" id="password-save-btn">Update Password</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/js/pages/settings.js"></script>
+</body>
+</html>

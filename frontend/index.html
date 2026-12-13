@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CCMS Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/design-system.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div id="main-content-slot">
+      <div class="page-header">
+        <div>
+          <h2 class="fs-5 fw-semibold mb-0">Operations Overview</h2>
+          <p class="page-subtitle">Real-time FIFO queue, agent availability, and customer service metrics</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="/queue.html" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New Incoming Call</a>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="refresh-dashboard-btn">
+            <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <section aria-label="Key Performance Indicators" class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label"><span>Total Callers</span><span class="kpi-icon"><i class="bi bi-people" aria-hidden="true"></i></span></div><div class="kpi-value" id="kpi-callers">—</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span>Total Agents</span><span class="kpi-icon"><i class="bi bi-headset" aria-hidden="true"></i></span></div><div class="kpi-value" id="kpi-agents">—</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span>Available Agents</span><span class="kpi-icon text-success"><i class="bi bi-check-circle" aria-hidden="true"></i></span></div><div class="kpi-value text-success" id="kpi-available">—</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span>Active Calls</span><span class="kpi-icon text-primary"><i class="bi bi-telephone-outbound" aria-hidden="true"></i></span></div><div class="kpi-value" style="color: var(--color-action);" id="kpi-active">—</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span>Waiting Calls</span><span class="kpi-icon text-warning"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span></div><div class="kpi-value text-warning" id="kpi-waiting">—</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span>Completed Calls</span><span class="kpi-icon"><i class="bi bi-check2-all" aria-hidden="true"></i></span></div><div class="kpi-value" id="kpi-completed">—</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span>Avg Call Duration</span><span class="kpi-icon"><i class="bi bi-stopwatch" aria-hidden="true"></i></span></div><div class="kpi-value" id="kpi-duration">—</div></div>
+        <div class="kpi-card"><div class="kpi-label"><span>Customer Satisfaction</span><span class="kpi-icon text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i></span></div><div class="kpi-value" id="kpi-csat">—</div></div>
+      </section>
+
+      <!-- Visual FIFO Queue Pipeline -->
+      <section class="cc-card mb-3">
+        <div class="cc-card-header">
+          <h3 class="cc-card-title"><i class="bi bi-diagram-3 me-2 text-muted" aria-hidden="true"></i>Live FIFO Queue Pipeline</h3>
+          <a href="/queue.html" class="btn btn-sm btn-outline-primary">Open Queue Console</a>
+        </div>
+        <div class="cc-card-body">
+          <div class="fifo-pipeline" id="dashboard-fifo-pipeline"></div>
+        </div>
+      </section>
+
+      <!-- Charts Row -->
+      <div class="row g-3 mb-3">
+        <div class="col-lg-8">
+          <section class="cc-card h-100">
+            <div class="cc-card-header">
+              <h3 class="cc-card-title">Call Volume (Last 7 Days)</h3>
+              <a href="/reports.html" class="btn btn-sm btn-link text-decoration-none p-0">Full Reports</a>
+            </div>
+            <div class="cc-card-body">
+              <canvas id="callVolumeChart" height="110" aria-label="Call volume chart for the last 7 days"></canvas>
+            </div>
+          </section>
+        </div>
+        <div class="col-lg-4">
+          <section class="cc-card h-100">
+            <div class="cc-card-header">
+              <h3 class="cc-card-title">Feedback Ratings</h3>
+              <a href="/feedback.html" class="btn btn-sm btn-link text-decoration-none p-0">View All</a>
+            </div>
+            <div class="cc-card-body">
+              <canvas id="satisfactionChart" height="220" aria-label="Customer feedback rating distribution chart"></canvas>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Queue & Agent Summary Row -->
+      <div class="row g-3 mb-3">
+        <div class="col-lg-6">
+          <section class="cc-card h-100">
+            <div class="cc-card-header">
+              <h3 class="cc-card-title">Current Queue Details</h3>
+              <a href="/queue.html" class="btn btn-sm btn-outline-secondary">Manage Queue</a>
+            </div>
+            <div class="cc-table-wrap" id="dashboard-queue-body"></div>
+          </section>
+        </div>
+        <div class="col-lg-6">
+          <section class="cc-card h-100">
+            <div class="cc-card-header">
+              <h3 class="cc-card-title">Agent Availability Summary</h3>
+              <a href="/agents.html" class="btn btn-sm btn-outline-secondary">All Agents</a>
+            </div>
+            <div class="cc-table-wrap" id="dashboard-agents-body"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Recent Call Activity -->
+      <section class="cc-card">
+        <div class="cc-card-header">
+          <h3 class="cc-card-title">Recent Call Activity</h3>
+          <a href="/calls.html" class="btn btn-sm btn-outline-secondary">View Call Logs</a>
+        </div>
+        <div class="cc-table-wrap" id="dashboard-recent-calls"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="module" src="/js/pages/dashboard.js"></script>
+</body>
+</html>
